@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="de-AT">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#103f37" /><title>PayAssist</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f2f5ef;
+      color: #143d34;
+      font:
+        17px/1.4 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 510px;
+      margin: auto;
+      padding: 20px 16px 35px;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.8px;
+      margin-bottom: 20px;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      border: 1px solid #c6d6cc;
+      border-radius: 14px;
+      min-height: 48px;
+      font-weight: 650;
+      background: white;
+      padding: 10px 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #ad5806;
+    }
+    header button {
+      font-size: 14px;
+      border-radius: 40px;
+      min-height: 42px;
+    }
+    .hero {
+      background: #103f37;
+      color: white;
+      padding: 20px;
+      border-radius: 24px;
+      margin: 12px 0;
+    }
+    .hero strong {
+      display: block;
+      font-size: 36px;
+      line-height: 1.2;
+      margin: 7px 0 14px;
+      letter-spacing: -1px;
+    }
+    .hero small {
+      color: #c7e6db;
+    }
+    .hero button {
+      color: #103f37;
+    }
+    .hero .row {
+      border-top: 1px solid #ffffff44;
+      padding-top: 12px;
+    }
+    .primary {
+      background: #116751;
+      color: white;
+      border: 0;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .lime,
+    .hero .lime {
+      background: #dafa88;
+      color: #163d34;
+      border: none;
+    }
+    .wide {
+      width: 100%;
+      margin-top: 10px;
+    }
+    .pad,
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pad button {
+      font-size: 23px;
+      min-height: 55px;
+    }
+    .pad button:nth-child(3n) {
+      border-color: #b9ccc0;
+    }
+    .grid button {
+      font-size: 20px;
+      min-height: 78px;
+      padding: 8px 2px;
+      box-shadow: 0 2px 3px #153d3408;
+    }
+    .grid small {
+      font-size: 14px;
+      display: block;
+      font-weight: 500;
+    }
+    .grid .lit {
+      background: #e2fb98;
+      border: 2px solid #456323;
+    }
+    .grid .next {
+      background: #ffde77;
+      border: 3px solid #835600;
+    }
+    h1 {
+      font-size: 23px;
+      margin: 16px 0 8px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    small,
+    .hint {
+      font-size: 15px;
+      color: #47675e;
+    }
+    .hint {
+      margin: 10px 0;
+    }
+    input {
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 41px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    input::placeholder {
+      color: #c5dcd5;
+    }
+    .amount {
+      display: flex;
+      font-size: 36px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .row button {
+      flex: 1;
+    }
+    .status {
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #dce7df;
+      font-size: 14px;
+      font-weight: 650;
+    }
+    .warn {
+      color: #804311;
+      background: #ffedd2;
+    }
+    .danger {
+      color: #922f29;
+    }
+    #msg:not(:empty) {
+      padding: 12px;
+      background: #fff0d3;
+      color: #713d00;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    nav button {
+      flex: 1;
+    }
+    nav .chosen {
+      background: #143f36;
+      color: white;
+    }
+    progress {
+      width: 100%;
+      accent-color: #86c771;
+    }
+    dialog {
+      border: none;
+      border-radius: 20px;
+      color: inherit;
+      width: min(92%, 430px);
+      padding: 22px;
+    }
+    dialog::backdrop {
+      background: #092a24aa;
+    }
+    footer {
+      margin-top: 18px;
+    }
+    label {
+      font-weight: 600;
+    }
+    .logo {
+      background: #103f37;
+      border-radius: 10px;
+      color: #dafa88;
+      padding: 3px 9px;
+      margin-right: 6px;
+    }
+    #summary {
+      font-size: 15px;
+    }
+  </style>
+  <main>
+    <header>
+      <span><span class="logo">€</span>PayAssist</span
+      ><button id="mode" onclick="switchMode()"></button>
+    </header>
+    <div class="row">
+      <span id="state" class="status"></span><span id="summary"></span>
+    </div>
+    <div id="msg" role="status"></div>
+    <div id="view"></div>
+    <footer id="foot"></footer>
+    <dialog id="dialog">
+      <h1 id="question"></h1>
+      <p id="details"></p>
+      <button class="primary" id="ok"></button
+      ><button class="wide" onclick="dialog.close()">Abbrechen</button>
+    </dialog>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      D = [2000, 1000, 500, 200, 100, 50, 20, 10, 5],
+      names = D.map((n) => (n >= 100 ? n / 100 + " €" : n + " ct")),
+      money = (n) => (n / 100).toFixed(2).replace(".", ",") + " €",
+      zeros = () => D.map(() => 0),
+      sum = (a) => a.reduce((s, n, i) => s + n * D[i], 0),
+      slots = (a) =>
+        a
+          .map((n, i) => (n ? n + " × " + names[i] : ""))
+          .filter(Boolean)
+          .join(", ");
+    let demo = true,
+      db,
+      page = "pay",
+      raw = "",
+      subtract = false,
+      device,
+      writer,
+      busy = false,
+      speech,
+      storage = true;
+    const key = () => (demo ? "pa_demo_v1" : "pa_wallet_v1");
+    function load() {
+      db = { stock: demo ? [1, 1, 2, 2, 3, 3, 3, 2, 2] : zeros(), tx: null };
+      try {
+        db = JSON.parse(localStorage.getItem(key())) || db;
+      } catch {
+        storage = false;
+      }
+      page = db.tx ? "active" : "pay";
+      raw = "";
+      subtract = false;
+    }
+    function save() {
+      try {
+        localStorage.setItem(key(), JSON.stringify(db));
+      } catch {
+        storage = false;
+      }
+      render();
+    }
+    function note(t = "") {
+      $("msg").textContent = t;
+    }
+    function ask(title, body, ok, f) {
+      $("question").textContent = title;
+      $("details").textContent = body;
+      $("ok").textContent = ok;
+      $("ok").onclick = () => {
+        $("dialog").close();
+        note();
+        f();
+      };
+      $("dialog").showModal();
+    }
+    function parse(s) {
+      s = s.trim().replace(".", ",");
+      if (!/^\d{1,3}(,\d{1,2})?$/.test(s)) return 0;
+      let [a, b = ""] = s.split(",");
+      return +a * 100 + Number(b.padEnd(2, "0"));
+    }
+    // Bounded change: smallest payable total, then fewest items. Units of 5 cents.
+    function plan(cents, stock) {
+      if (cents <= 0) return zeros();
+      if (sum(stock) < cents) return null;
+      const target = Math.ceil(cents / 5),
+        limit = target + 399,
+        dp = Array(limit + 1);
+      dp[0] = { n: 0, a: zeros() };
+      D.forEach((v, i) => {
+        let left = stock[i];
+        for (let chunk = 1; left > 0; chunk *= 2) {
+          let n = Math.min(chunk, left);
+          left -= n;
+          let w = (v * n) / 5;
+          for (let j = limit; j >= w; j--) {
+            let prev = dp[j - w];
+            if (prev && (!dp[j] || prev.n + n < dp[j].n)) {
+              let a = prev.a.slice();
+              a[i] += n;
+              dp[j] = { n: prev.n + n, a };
+            }
+          }
+        }
+      });
+      return dp.slice(target).find(Boolean)?.a || null;
+    }
+    function remaining() {
+      return db.tx ? plan(db.tx.price - sum(db.tx.out), db.stock) : null;
+    }
+    function start() {
+      stopVoice();
+      let price = parse(raw);
+      if (!price)
+        return note("Bitte einen Betrag von 0,01 bis 999,99 € eingeben.");
+      let p = plan(price, db.stock);
+      if (!p)
+        return note(
+          "Zu wenig Geld im erfassten Bestand. Bitte zuerst auffüllen.",
+        );
+      ask(
+        money(price) + " bezahlen?",
+        slots(p) + " · Rückgeld " + money(sum(p) - price),
+        "Betrag bestätigen",
+        () => {
+          db.tx = { price, out: zeros() };
+          page = "active";
+          save();
+        },
+      );
+    }
+    function reset() {
+      stopVoice();
+      let t = db.tx;
+      if (!t) {
+        raw = "";
+        note();
+        return render();
+      }
+      ask(
+        "Neu anfangen?",
+        sum(t.out)
+          ? "Bitte zuerst zurücklegen: " +
+              slots(t.out) +
+              ". Wenn etwas schon übergeben wurde, zuerst zurückholen."
+          : "Der Betrag wird gelöscht. Dein Bestand bleibt erhalten.",
+        sum(t.out) ? "Alles zurückgelegt" : "Neu anfangen",
+        () => {
+          t.out.forEach((n, i) => (db.stock[i] += n));
+          finish();
+        },
+      );
+    }
+    function finish() {
+      db.tx = null;
+      page = "pay";
+      raw = "";
+      save();
+    }
+    function press(i, long = false) {
+      if ($("dialog").open || document.hidden) return;
+      note();
+      if (page === "fill") {
+        if (long) return note("Zum Zählen bitte kurz drücken.");
+        if (subtract && !db.stock[i]) return note("Fach ist bereits leer.");
+        if (!subtract && db.stock[i] >= 99)
+          return note("Maximal 99 Stück je Fach.");
+        db.stock[i] += subtract ? -1 : 1;
+        save();
+        return;
+      }
+      if (page !== "active") return;
+      let p = remaining();
+      if (!p || !sum(p)) return;
+      if (long) {
+        ask(
+          names[i] + " wirklich leer?",
+          "Der Bestand in diesem Fach wird auf null gesetzt. Bereits entnommenes Geld bleibt berücksichtigt.",
+          "Leer melden",
+          () => {
+            db.stock[i] = 0;
+            save();
+          },
+        );
+        return;
+      }
+      if (i !== p.findIndex(Boolean))
+        return note(
+          "Bitte zuerst " +
+            names[p.findIndex(Boolean)] +
+            " entnehmen. Bestand unverändert.",
+        );
+      db.stock[i]--;
+      db.tx.out[i]++;
+      save();
+    }
+    function grid(p) {
+      let first = p?.findIndex(Boolean);
+      return (
+        '<div class="grid">' +
+        D.map(
+          (_, i) =>
+            '<button class="' +
+            (p?.[i] ? (i === first ? "next" : "lit") : "") +
+            '" onclick="press(' +
+            i +
+            ')">' +
+            names[i] +
+            "<small>" +
+            (page === "fill"
+              ? db.stock[i] + " Stück"
+              : p[i]
+                ? (i === first ? "Jetzt · " : "") + p[i] + " ×"
+                : "–") +
+            "</small></button>",
+        ).join("") +
+        "</div>"
+      );
+    }
+    function go(s) {
+      stopVoice();
+      page = s;
+      subtract = false;
+      note();
+      render();
+    }
+    function digit(s) {
+      raw = s === "←" ? raw.slice(0, -1) : raw + s;
+      if (raw.length > 6) raw = raw.slice(0, 6);
+      $("amount").value = raw;
+      note();
+    }
+    function render() {
+      let t = db.tx,
+        p = remaining(),
+        html = "";
+      $("mode").textContent = demo
+        ? "ESP verbinden"
+        : writer
+          ? "Trennen"
+          : "Neu verbinden";
+      $("state").textContent = demo
+        ? "Testmodus"
+        : writer
+          ? "● Verbunden"
+          : "Verbindung getrennt";
+      $("state").className = "status" + (!writer ? " warn" : "");
+      $("summary").textContent = "Bestand " + money(sum(db.stock));
+      if (!t)
+        html +=
+          '<nav><button class="' +
+          (page === "pay" ? "chosen" : "") +
+          '" onclick="go(\'pay\')">Bezahlen</button><button class="' +
+          (page === "fill" ? "chosen" : "") +
+          '" onclick="go(\'fill\')">Auffüllen</button></nav>';
+      if (page === "pay") {
+        html +=
+          '<div class="hero"><label for="amount">Betrag an der Kassa</label><div class="amount"><input id="amount" inputmode="decimal" maxlength="6" placeholder="0,00" oninput="raw=this.value;note()">€</div><button id="voice" class="wide lime" onclick="listen()">Betrag sprechen</button></div><div class="pad">' +
+          ["1", "2", "3", "4", "5", "6", "7", "8", "9", ",", "0", "←"]
+            .map(
+              (d) =>
+                '<button onclick="digit(this.textContent)">' + d + "</button>",
+            )
+            .join("") +
+          '</div><button class="primary" onclick="start()">Betrag prüfen</button><button class="wide" onclick="reset()">Zurücksetzen</button>';
+      } else if (page === "fill") {
+        html +=
+          '<h1>Geld einsortieren</h1><p class="hint">Pro Stück einmal das Fach am Handy oder den Taster an der Geldbörse drücken.</p><nav><button class="' +
+          (!subtract ? "chosen" : "") +
+          '" onclick="subtract=false;render()">+ Hinzufügen</button><button class="' +
+          (subtract ? "chosen" : "") +
+          '" onclick="subtract=true;render()">− Korrigieren</button></nav>' +
+          grid(null) +
+          '<button class="primary" onclick="go(\'pay\')">Fertig</button><button class="wide danger" onclick="clearStock()">Bestand leeren</button>';
+      } else {
+        let taken = sum(t.out),
+          i = p?.findIndex(Boolean);
+        html +=
+          '<section class="hero" aria-live="polite"><small>Rechnung · ' +
+          money(t.price) +
+          "</small><strong>" +
+          (!p
+            ? "Geld reicht nicht"
+            : i < 0
+              ? "Geld bereit"
+              : "Nimm 1 × " + names[i]) +
+          '</strong><div class="row"><span>Entnommen</span><b>' +
+          money(taken) +
+          "</b></div></section>";
+        if (!p) html += "<p>Bitte zurücksetzen und Bestand prüfen.</p>";
+        else if (i < 0)
+          html +=
+            "<h1>" +
+            money(taken) +
+            " übergeben</h1><p>Erwartetes Rückgeld <b>" +
+            money(taken - t.price) +
+            '</b></p><p class="hint">Rückgeld separat aufheben und später im Auffüllmodus einsortieren.</p><button class="primary" onclick="finish()">Bezahlt</button>';
+        else
+          html +=
+            '<p class="hint">' +
+            (demo
+              ? "Tippe zur Bestätigung auf das gelbe Fach."
+              : "Nach jeder Entnahme am blinkenden Fach oder hier am Handy bestätigen.") +
+            "</p>" +
+            grid(p) +
+            '<button class="wide" onclick="press(' +
+            i +
+            ',true)">' +
+            names[i] +
+            ' ist leer</button><p class="hint">Oder den Fachtaster 1,2 Sekunden halten und loslassen.</p>';
+        if (taken) html += "<p>Bereits entnommen: " + slots(t.out) + "</p>";
+        html +=
+          '<button class="wide danger" onclick="reset()">Zurücksetzen</button>';
+      }
+      $("view").innerHTML = html;
+      if ($("amount")) $("amount").value = raw;
+      $("foot").innerHTML =
+        (storage
+          ? ""
+          : '<p class="danger">Speichern nicht möglich. Bestand vor jeder Zahlung prüfen.</p>') +
+        (demo
+          ? "<small>Simulation mit eigenem Testbestand. Keine Geldbörse verbunden.</small>"
+          : !writer
+            ? '<button class="wide" onclick="toDemo()">Zum Testmodus</button>'
+            : "<small>Bestand auf diesem Gerät gespeichert. Diese Seite während der Zahlung offen lassen.</small>");
+      sync();
+    }
+    function clearStock() {
+      ask(
+        "Bestand leeren?",
+        "Alle neun Zähler werden auf null gesetzt.",
+        "Alle leeren",
+        () => {
+          db.stock = zeros();
+          save();
+        },
+      );
+    }
+    function spoken(text) {
+      let s = text
+        .toLowerCase()
+        .trim()
+        .replace(/[.!?]$/, "")
+        .replace(/€/g, " euro ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const units = [
+        "null",
+        "ein",
+        "zwei",
+        "drei",
+        "vier",
+        "fünf",
+        "sechs",
+        "sieben",
+        "acht",
+        "neun",
+        "zehn",
+        "elf",
+        "zwölf",
+        "dreizehn",
+        "vierzehn",
+        "fünfzehn",
+        "sechzehn",
+        "siebzehn",
+        "achtzehn",
+        "neunzehn",
+      ];
+      const tens = [
+        "",
+        "",
+        "zwanzig",
+        "dreißig",
+        "vierzig",
+        "fünfzig",
+        "sechzig",
+        "siebzig",
+        "achtzig",
+        "neunzig",
+      ];
+      function number(x) {
+        if (/^\d{1,3}$/.test(x)) return +x;
+        if (x === "eins") return 1;
+        for (let i = 0; i < 100; i++)
+          if (
+            x ===
+            (i < 20
+              ? units[i]
+              : (i % 10 ? units[i % 10] + "und" : "") +
+                tens[Math.floor(i / 10)])
+          )
+            return i;
+        return NaN;
+      }
+      let m = s.match(/^(.+?) euro(?: (?:und )?(.+?)(?: cents?)?)?$/);
+      if (m) {
+        let b = m[2] ? number(m[2]) : 0;
+        return b < 100
+          ? parse(m[1]) && !m[2]
+            ? parse(m[1])
+            : number(m[1]) * 100 + b
+          : 0;
+      }
+      if (s.endsWith(" cent")) return number(s.slice(0, -5));
+      if (s.includes("komma")) {
+        let [a, b, ...rest] = s.split(" komma ");
+        if (!b || rest.length) return 0;
+        let c = number(b);
+        return c < 100
+          ? number(a) * 100 + (c < 10 && !b.startsWith("0") ? c * 10 : c)
+          : 0;
+      }
+      return parse(s) || number(s) * 100;
+    }
+    function stopVoice() {
+      if (speech) {
+        let prev = speech;
+        speech = null;
+        prev.abort();
+      }
+    }
+    function listen() {
+      let R = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!R)
+        return note("Keine Spracherkennung verfügbar. Bitte Ziffern eingeben.");
+      if (speech) {
+        stopVoice();
+        render();
+        return;
+      }
+      let r = (speech = new R());
+      r.lang = "de-AT";
+      $("voice").textContent = "Zuhören beenden";
+      note("Sprich z. B. „sieben Euro achtzig“.");
+      r.onresult = (e) => {
+        if (r !== speech) return;
+        let s = e.results[0][0].transcript,
+          n = spoken(s);
+        if (!Number.isInteger(n) || n <= 0 || n > 99999) {
+          raw = "";
+          $("amount").value = "";
+          return note(
+            "Nicht eindeutig erkannt. Bitte erneut sprechen oder tippen.",
+          );
+        }
+        raw = (n / 100).toFixed(2).replace(".", ",");
+        $("amount").value = raw;
+        note("Erkannt: " + s + " · Bitte Betrag prüfen.");
+      };
+      r.onerror = () => {
+        if (speech === r)
+          note(
+            "Spracheingabe fehlgeschlagen. Bitte Mikrofon prüfen oder Betrag eintippen.",
+          );
+      };
+      r.onend = () => {
+        if (speech === r) {
+          speech = null;
+          if ($("voice")) $("voice").textContent = "Betrag sprechen";
+        }
+      };
+      try {
+        r.start();
+      } catch {
+        speech = null;
+        render();
+        note("Bitte Betrag eintippen.");
+      }
+    }
+    const uuid = (n) => "ab6da70" + n + "-bca2-40c8-a66c-a54cba9a6100";
+    let queue = Promise.resolve(),
+      pending = false;
+    function sync() {
+      if (!writer || pending) return;
+      pending = true;
+      queue = queue.then(async () => {
+        pending = false;
+        let w = writer;
+        if (!w) return;
+        let p = remaining(),
+          mask = 0;
+        if (p && !document.hidden)
+          p.forEach((v, i) => {
+            if (v) mask |= 1 << i;
+          });
+        try {
+          await w.writeValueWithResponse(
+            new Uint8Array([
+              mask & 255,
+              mask >> 8,
+              p ? p.findIndex(Boolean) + 1 : 0,
+            ]),
+          );
+        } catch {
+          if (w === writer) {
+            writer = null;
+            device.gatt.disconnect();
+            render();
+            note(
+              "Übertragung fehlgeschlagen. Bitte neu verbinden und Bestand prüfen.",
+            );
+          }
+        }
+      });
+    }
+    function toDemo() {
+      demo = true;
+      load();
+      note();
+      render();
+    }
+    async function switchMode() {
+      if (busy) return;
+      if (writer) {
+        device.gatt.disconnect();
+        return;
+      }
+      if (!navigator.bluetooth || !isSecureContext)
+        return note(
+          "Für Bluetooth in Chrome auf Android über HTTPS öffnen. Der Testmodus funktioniert ohne Bluetooth.",
+        );
+      stopVoice();
+      busy = true;
+      note("PayAssist auswählen …");
+      try {
+        let d = await navigator.bluetooth.requestDevice({
+          filters: [{ services: [uuid(0)] }],
+        });
+        device = d;
+        d.addEventListener(
+          "gattserverdisconnected",
+          () => {
+            if (device !== d) return;
+            writer = null;
+            render();
+            note(
+              "Getrennt. Bitte neu verbinden. Entnahmen während der Trennung werden nicht gezählt.",
+            );
+          },
+          { once: true },
+        );
+        let g = await d.gatt.connect(),
+          s = await g.getPrimaryService(uuid(0)),
+          w = await s.getCharacteristic(uuid(1)),
+          ev = await s.getCharacteristic(uuid(2));
+        ev.addEventListener("characteristicvaluechanged", (e) => {
+          let v = e.target.value;
+          if (writer === w && v.byteLength === 2 && v.getUint8(0) < 9)
+            press(v.getUint8(0), v.getUint8(1) === 1);
+        });
+        await ev.startNotifications();
+        writer = w;
+        demo = false;
+        load();
+        if (!db.tx && !sum(db.stock)) page = "fill";
+        note("Verbunden. Bitte tatsächlichen Bestand prüfen.");
+        render();
+      } catch {
+        if (device?.gatt.connected) device.gatt.disconnect();
+        note(
+          "Keine Verbindung. Bluetooth aktivieren und PayAssist erneut auswählen.",
+        );
+      } finally {
+        busy = false;
+      }
+    }
+    setInterval(sync, 2500);
+    document.addEventListener("visibilitychange", sync);
+    load();
+    render();
+  </script>
+</html>
